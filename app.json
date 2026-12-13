@@ -28,6 +28,9 @@
     "scheme": "nutritiontracker",
     "experiments": {
       "typedRoutes": true
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }

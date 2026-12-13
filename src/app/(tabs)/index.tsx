@@ -6,7 +6,7 @@ import { Placeholder } from '@/components/Placeholder';
 export default function TodayScreen() {
   return (
     <View style={styles.container}>
-      <Placeholder title="Today" note="Daily totals and meals will show here." />
+      <Placeholder title="Today (cloud update test 1)" note="Daily totals and meals will show here." />
       <Link href="/log-meal" style={styles.button}>
         <Text style={styles.buttonText}>+ Log meal</Text>
       </Link>

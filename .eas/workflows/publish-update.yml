@@ -1,0 +1,12 @@
+# Publishes the current JS to Expo Update so Expo Go on a phone can load it.
+# Run it from the Expo dashboard, or from a Claude thread through the Expo tools.
+name: Publish update for Expo Go
+
+jobs:
+  publish_update:
+    name: Publish update
+    type: update
+    environment: development
+    params:
+      branch: phone-preview
+      platform: ios
