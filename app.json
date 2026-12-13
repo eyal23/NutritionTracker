@@ -31,6 +31,15 @@
     },
     "runtimeVersion": {
       "policy": "appVersion"
+    },
+    "owner": "eyal23",
+    "updates": {
+      "url": "https://u.expo.dev/f45dfc25-f5d8-4aa1-91d4-c8779e3086fa"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f45dfc25-f5d8-4aa1-91d4-c8779e3086fa"
+      }
     }
   }
 }
