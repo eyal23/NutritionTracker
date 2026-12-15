@@ -4,8 +4,8 @@ A cross-platform mobile app for AI-assisted nutrition tracking, built with
 React Native, Expo (SDK 58) and TypeScript. It runs in **Expo Go**, so it only
 uses modules bundled with Expo Go (no custom native code).
 
-> Status: scaffold only. Screens are placeholders and the data types are a
-> starting point that will be reshaped to match the owner's logging format.
+> Status: build step 1 of 7 (data layer and rules). The database, domain rules
+> and data export/restore exist; most screens are still placeholders.
 
 ## Run it on your iPhone (Expo Go)
 
@@ -32,7 +32,9 @@ Edits to the code reload on the phone automatically.
 | Command | What it does |
 | --- | --- |
 | `npx expo start` | Start the dev server |
+| `npm test` | Run the Jest tests (domain rules, migrations, repositories, backup files) |
 | `npm run typecheck` | Type-check with `tsc --noEmit` |
+| `npm run lint` | Lint with `expo lint` |
 | `npx expo install <pkg>` | Add a dependency at an SDK-compatible version (use instead of `npm install <pkg>`) |
 
 ## Project structure
@@ -40,18 +42,23 @@ Edits to the code reload on the phone automatically.
 ```
 src/
   app/                  Expo Router routes (every file is a screen)
-    _layout.tsx         Root stack
-    (tabs)/             Bottom tabs: Today, History, Settings
-    log-meal.tsx        Modal for logging a meal
-  components/           Shared UI components
-  lib/nutrition.ts      Pure helpers (daily totals, local dates)
-  storage/              Storage layer behind a MealRepository interface
-  types/nutrition.ts    Domain types: Meal, FoodItem, Macros, DailyTotals
+    _layout.tsx         Root stack, opens the SQLite database
+    (tabs)/             Bottom tabs: Today, History, Targets
+  domain/               Pure rules, no React or database: logical day (04:00),
+                        weeks (Sunday), slot guess, 10% margin, totals,
+                        effective-dated targets, recents
+  db/                   Schema migrations (PRAGMA user_version) and setup
+  data/                 One repository per table, change notifications, sample data
+  features/transfer/    "Move my data": export the database file / restore it
+  types/nutrition.ts    Domain types matching the tables
 ```
 
-Screens only talk to `MealRepository`, so the local AsyncStorage
-implementation can later be swapped for SQLite or a synced backend without
-touching UI code. Daily totals are always computed from meals, never stored.
+Data lives only in SQLite on the phone (expo-sqlite). Log entries store their
+own per-serving macro copy, so editing a saved food or a target never changes
+an old day. Totals are always computed, never stored.
+
+Tests run the real migrations and repositories against Node's built-in SQLite
+(`src/db/testing/nodeDb.ts`), so no phone is needed.
 
 ## Notes
 
